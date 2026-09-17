@@ -90,9 +90,9 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper {
      */
     public function getNegativeMargin($storeId = 0) {
         if ($storeId) {
-            return $this->scopeConfig->getValue('weltpixel_lazy_loading/advanced/negative_margin', \Magento\Store\Model\ScopeInterface::SCOPE_STORE, $storeId);
+            return (int)$this->scopeConfig->getValue('weltpixel_lazy_loading/advanced/negative_margin', \Magento\Store\Model\ScopeInterface::SCOPE_STORE, $storeId);
         } else {
-            return $this->_lazyLoadOptions['advanced']['negative_margin'];
+            return (int)$this->_lazyLoadOptions['advanced']['negative_margin'];
         }
     }
 

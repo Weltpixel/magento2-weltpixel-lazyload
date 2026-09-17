@@ -9,13 +9,13 @@ $cspNonceProvider = $_helper->getCspNonceProvider();
     window.wpLazyLoad = window.wpLazyLoad || {};
     window.wpLazyLoad.effect = "fadeIn";
     window.wpLazyLoad.effectspeed = <?= /* @noEscape */ $effectSpeed ?>;
-    window.wpLazyLoad.imageloader = "<?= /* @noEscape */ $imageLoader ?>";
+    window.wpLazyLoad.imageloader = "<?= $block->escapeJs($imageLoader) ?>";
     window.wpLazyLoad.threshold = <?= /* @noEscape */ $negativeMargin ?>;
     require(['jquery', 'WeltPixel_LazyLoading/js/jquery_lazyload'], function($) {
         $("img.lazy").lazyload({
             effect: "fadeIn",
             effectspeed: <?= /* @noEscape */  $effectSpeed ?>,
-            imageloader: "<?= /* @noEscape */ $imageLoader ?>",
+            imageloader: "<?= $block->escapeJs($imageLoader) ?>",
             threshold: <?= /* @noEscape */ $negativeMargin ?>,
             load: function(elements_left, settings) {
                 $(this).css({'max-width':'100%'});

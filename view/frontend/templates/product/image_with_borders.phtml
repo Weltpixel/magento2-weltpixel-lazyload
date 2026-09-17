@@ -16,19 +16,19 @@ if ($isRequestAjax) {
 ?>
 
 <span class="product-image-container product-image-container-<?= /* @noEscape */ $block->getProductId() ?>"
-      style="width:<?php /* @noEscape */ echo $block->getWidth()?>px;">
+      style="width:<?= /* @noEscape */ (int) $block->getWidth() ?>px;">
     <span class="product-image-wrapper"
           style="padding-bottom: <?php /* @noEscape */ echo ($block->getRatio() * 100); ?>%;">
-        <img class="lazy <?= /* @noEscape */ $block->getClass() ?>"
+        <img class="lazy <?= $escaper->escapeHtmlAttr($block->getClass()) ?>"
              <?php foreach ($block->getCustomAttributes() as $name => $value): ?>
                  <?= $escaper->escapeHtmlAttr($name) ?>="<?= $escaper->escapeHtmlAttr($value) ?>"
              <?php endforeach; ?>
              loading="lazy"
-             src="<?php /* @noEscape */ echo $imgSrc; ?>"
-             data-original="<?php /* @noEscape */ echo $imgDataOriginal; ?>"
-             width="<?php /* @noEscape */ echo $block->getWidth(); ?>"
-             height="<?php /* @noEscape */ echo $block->getHeight(); ?>"
-             alt="<?php /* @noEscape */ echo $block->stripTags($block->getLabel(), null, true); ?>"
-             style="max-width:<?php /* @noEscape */ echo $pWidth ?>"/>
+             src="<?= $escaper->escapeUrl($imgSrc) ?>"
+             data-original="<?= $escaper->escapeUrl($imgDataOriginal) ?>"
+             width="<?= /* @noEscape */ (int) $block->getWidth() ?>"
+             height="<?= /* @noEscape */ (int) $block->getHeight() ?>"
+             alt="<?= $escaper->escapeHtmlAttr($block->stripTags($block->getLabel(), null, true)) ?>"
+             style="max-width:<?= $escaper->escapeHtmlAttr($pWidth) ?>"/>
     </span>
 </span>
